@@ -1,7 +1,7 @@
 package main
 
 import (
-	"github.com/RicardoEmm/support-ticket-queue/internal/dto/handler"
+	"github.com/RicardoEmm/support-ticket-queue/internal/handler"
 	"github.com/aws/aws-lambda-go/lambda"
 )
 
