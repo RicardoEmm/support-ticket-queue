@@ -1,0 +1,10 @@
+# Binaries and generated zips
+dist/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+crash.log
