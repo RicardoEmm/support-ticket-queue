@@ -11,6 +11,11 @@ locals {
       timeout     = 5
       route       = { method = "ANY", path = "/tickets" }
       environment = { QUEUE_URL = aws_sqs_queue.tickets.url }
+    },
+    process-ticket = {
+      timeout     = 0
+      route       = null
+      environment = {}
     }
   }
 
