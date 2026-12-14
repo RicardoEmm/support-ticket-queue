@@ -15,3 +15,15 @@ resource "aws_sqs_queue" "tickets" {
     maxReceiveCount     = var.max_receive_count
   })
 }
+
+resource "aws_lambda_event_source_mapping" "process_ticket" {
+  event_source_arn                   = aws_sqs_queue.tickets.arn
+  function_name                      = aws_lambda_function.this["process-ticket"].arn
+  batch_size                         = 5
+  maximum_batching_window_in_seconds = 0
+  function_response_types            = ["ReportBatchItemFailures"]
+
+  scaling_config {
+    maximum_concurrency = 2
+  }
+}
