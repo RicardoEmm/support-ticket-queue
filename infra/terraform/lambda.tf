@@ -1,5 +1,5 @@
 resource "aws_lambda_function" "this" {
-  for_each = local.lambda_routes
+  for_each = local.lambdas
 
   function_name = "${local.prefix}-${each.key}"
 
@@ -14,4 +14,13 @@ resource "aws_lambda_function" "this" {
 
   timeout     = var.lambda_timeout_seconds
   memory_size = var.lambda_memory_mb
+
+  environment {
+    variables = merge(
+      { ENVIROMENTE = var.environment },
+      each.value.environment
+    )
+  }
+
+  depends_on = [aws_cloudwatch_log_group.lambda]
 }

@@ -11,12 +11,6 @@ resource "aws_apigatewayv2_api" "tickets" {
   }
 }
 
-# Create a CloudWatch Log Group for API Gateway access logs
-resource "aws_cloudwatch_log_group" "api_access" {
-  name              = "/aws/apigateway/${local.prefix}"
-  retention_in_days = 7
-}
-
 # Create dev stage and configure a log to see in cloudwatch
 resource "aws_apigatewayv2_stage" "this" {
   api_id      = aws_apigatewayv2_api.tickets.id
@@ -47,7 +41,7 @@ resource "aws_apigatewayv2_stage" "this" {
 
 # Create the integrations for the lambdas
 resource "aws_apigatewayv2_integration" "this" {
-  for_each = local.lambda_routes
+  for_each = local.api_routes
 
   api_id                 = aws_apigatewayv2_api.tickets.id
   integration_type       = "AWS_PROXY"
@@ -57,7 +51,7 @@ resource "aws_apigatewayv2_integration" "this" {
 
 # Create routes for lambdas
 resource "aws_apigatewayv2_route" "this" {
-  for_each = local.lambda_routes
+  for_each = local.api_routes
 
   api_id    = aws_apigatewayv2_api.tickets.id
   route_key = "${each.value.method} ${each.value.path}"
@@ -66,7 +60,7 @@ resource "aws_apigatewayv2_route" "this" {
 
 # Create the permission for lambdas
 resource "aws_lambda_permission" "this" {
-  for_each = local.lambda_routes
+  for_each = local.api_routes
 
   statement_id  = "AllowAPIGatewayInvoke"
   action        = "lambda:InvokeFunction"

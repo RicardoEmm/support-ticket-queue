@@ -45,3 +45,13 @@ variable "lambda_memory_mb" {
   type    = number
   default = 128
 }
+
+variable "queue_visibility_timeout_seconds" {
+  type    = number
+  default = 60
+}
+
+variable "max_receive_count" {
+  type    = number
+  default = 3
+}
